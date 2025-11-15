@@ -1,0 +1,11 @@
+{%extends 'base.html'%}
+{%block content%}
+    <h1>Cliente registrado</h1>
+    {% if datos%}
+        nombre {{datos.nombre}}
+        correo {{datos.email}}
+        año nacimiento {{datos.anio_nacimiento}}
+    {% endif %}
+    <p></p>
+    <a href ={% url 'crearcliente' %}>Crear otro cliente</a>
+{% endblock%}

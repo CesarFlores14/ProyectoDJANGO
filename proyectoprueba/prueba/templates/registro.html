@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Formulario Registro Equipo</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="nombre_equipo">Nombre del Equipo:</label>
+        <input type="text" id="nombre_equipo" name="nombre_equipo" required value="{{ datos.nombre_equipo }}"> <br><br>
+        
+        <!-- <label for="nom1">Integrante 1:</label>
+        <input type="text" id="nom1" name="nom1" required value="{{ datos.nom1|default:estudiantes.nom1 }}"> <br><br>
+        <label for="nom2">Integrante 2:</label>
+        <input type="text" id="nom2" name="nom2" required value="{{ datos.nom2|default:estudiantes.nom2 }}"> <br><br>
+        <label for="nom3">Integrante 3:</label>
+        <input type="text" id="nom3" name="nom3" required value="{{ datos.nom3|default:estudiantes.nom3 }}"> <br><br>
+        <label for="nom4">Integrante 4:</label>
+        <input type="text" id="nom4" name="nom4" required value="{{ datos.nom4|default:estudiantes.nom4 }}"> <br><br>
+        <label for="nom5">Integrante 5:</label>
+        <input type="text" id="nom5" name="nom5" required value="{{ datos.nom5|default:estudiantes.nom5 }}"> <br><br> -->
+
+        <label for="jefe">Elegir Jefe de Grupo:</label>
+        <select id="jefe" name="jefe">
+            <option value="{{ estudiantes.nom1 }}" {% if datos and datos.jefe == estudiantes.nom1 %}selected{% endif %}>{{ estudiantes.nom1 }}</option>
+            <option value="{{ estudiantes.nom2 }}" {% if datos and datos.jefe == estudiantes.nom2 %}selected{% endif %}>{{ estudiantes.nom2 }}</option>
+            <option value="{{ estudiantes.nom3 }}" {% if datos and datos.jefe == estudiantes.nom3 %}selected{% endif %}>{{ estudiantes.nom3 }}</option>
+            <option value="{{ estudiantes.nom4 }}" {% if datos and datos.jefe == estudiantes.nom4 %}selected{% endif %}>{{ estudiantes.nom4 }}</option>
+            <option value="{{ estudiantes.nom5 }}" {% if datos and datos.jefe == estudiantes.nom5 %}selected{% endif %}>{{ estudiantes.nom5 }}</option>
+        </select>
+        <br><br>
+
+        <label for="membresia">Tipo de Membresía:</label>
+        <input type="text" id="membresia" name="membresia" required value="{{ datos.membresia }}"> <br><br>
+        <label for="precio">Precio:</label>
+        <input type="number" id="precio" name="precio" required value="{{ datos.precio }}"> <br><br>
+        <label for="cantidad">Cantidad:</label>
+        <input type="number" id="cantidad" name="cantidad" required value="{{ datos.cantidad }}"> <br><br>
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    {# Mostrar los datos enviados debajo del formulario #}
+    {% if datos %}
+        <hr>
+        <h3>Datos recibidos</h3>
+        <ul>
+            <li><strong>Nombre del Equipo:</strong> {{ datos.nombre_equipo }}</li>
+            <!-- <li><strong>Integrante 1:</strong> {{ datos.nom1 }}</li>
+            <li><strong>Integrante 2:</strong> {{ datos.nom2 }}</li>
+            <li><strong>Integrante 3:</strong> {{ datos.nom3 }}</li>
+            <li><strong>Integrante 4:</strong> {{ datos.nom4 }}</li>
+            <li><strong>Integrante 5:</strong> {{ datos.nom5 }}</li> -->
+            <li><strong>Jefe de grupo:</strong> {{ datos.jefe }}</li>
+            <li><strong>Tipo de Membresía:</strong> {{ datos.membresia }}</li>
+            <li><strong>Precio:</strong> {{ datos.precio }}</li>
+            <li><strong>Cantidad:</strong> {{ datos.cantidad }}</li>
+        </ul>
+    {% else %}
+        <h2>No se han enviado datos aún.</h2>
+    {% endif %}
+{% endblock %}

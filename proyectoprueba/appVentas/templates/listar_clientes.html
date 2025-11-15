@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if user.username == "tecnico01" %}
+        usuario: {{ user.username }}
+        <h2>Lista de Clientes</h2>
+        <table border="1">
+            <tr>
+                <th>ID Cliente</th>
+                <th>Nombre</th>
+                <th>Email</th>
+            </tr>
+            {% for cliente in clientes %}
+            <tr>
+                <td>{{ cliente.id_cliente }}</td>
+                <td>{{ cliente.nombre }}</td>
+                <td>{{ cliente.email }}</td>
+                <td><a href="{% url 'eliminar_cliente' cliente.id_cliente %}">Eliminar</a></td>
+                <td><a href="{% url 'modificar_cliente' cliente.id_cliente %}">Modificar</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p><a href="{% url 'nuevo_cliente' %}">Nuevo Cliente</a></p>
+    
+    {% else %}
+        <h2>Acceso Denegado</h2>
+        <p>No tienes permiso para ver esta página.</p>
+    {% endif %}
+
+{% endblock %}

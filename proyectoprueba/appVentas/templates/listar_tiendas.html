@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Lista de Tiendas</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tienda in tiendas %}
+            <tr>
+                <td>{{ tienda.id_tienda }}</td>
+                <td>{{ tienda.nombre }}</td>
+                <td>{{ tienda.direccion }}</td>
+                <td><a href="{% url 'eliminar_tienda' tienda.id_tienda %}">Eliminar</a></td>
+                <td><a href="{% url 'modificar_tienda' tienda.id_tienda %}">Modificar</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="{% url 'nuevo_tienda' %}">Nueva Tienda</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Tabla de multiplicar del {{ numero }}</h2>
+    <table border="1">
+        {% for fila in resultados %}
+            {{ fila|safe }}
+        {% endfor %}
+    </table>
+{% endblock %}

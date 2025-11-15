@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Formulario Registro Cliente</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required value="{{ datos.nombre }}"> <br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required value="{{ datos.email }}"> <br><br>
+        <label for="anio_nacimiento">Año de nacimiento:</label>
+        <input type="number" id="anio_nacimiento" name="anio_nacimiento" required value="{{ datos.anio_nacimiento }}"> <br><br>
+        <label for="pais">País:</label>
+        <input type="text" id="pais" name="pais" required value="{{ datos.pais }}"> <br><br>
+        <button type="submit">Enviar</button>
+        <button type="reset">Cancelar</button>
+    </form>
+
+    {# Mostrar los datos enviados debajo del formulario #}
+    {% if datos %}
+        <hr>
+        <h3>Datos recibidos</h3>
+        <ul>
+            <li><strong>Nombre:</strong> {{ datos.nombre }}</li>
+            <li><strong>Email:</strong> {{ datos.email }}</li>
+            <li><strong>Año de Nacimiento:</strong> {{ datos.anio_nacimiento }}</li>
+            <li><strong>Edad:</strong> {{ datos.edad }}</li>
+            <li><strong>País:</strong> {{ datos.pais }}</li>
+        </ul>
+    {% else %}
+        <h2>No se han enviado datos aún.</h2>
+    {% endif %}
+{% endblock %}

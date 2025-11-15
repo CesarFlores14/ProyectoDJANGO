@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .dashboard {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .dashboard-header h1 {
+        margin: 0;
+        font-size: 2em;
+    }
+
+    .user-info {
+        text-align: right;
+    }
+
+    .user-info p {
+        margin: 5px 0;
+    }
+
+    .btn-logout {
+        background: white;
+        color: #667eea;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .btn-logout:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h2 {
+        color: #667eea;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+    .card p {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .badge {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+
+    .badge.crud {
+        background: #28a745;
+    }
+
+    .badge.ru {
+        background: #ffc107;
+        color: #333;
+    }
+
+    .permissions-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    .permissions-table th,
+    .permissions-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .permissions-table th {
+        background: #f5f5f5;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .permissions-table tr:hover {
+        background: #f9f9f9;
+    }
+
+    .icon-yes {
+        color: #28a745;
+        font-size: 1.2em;
+    }
+
+    .icon-no {
+        color: #dc3545;
+        font-size: 1.2em;
+    }
+
+    @media (max-width: 768px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .user-info {
+            text-align: center;
+            margin-top: 15px;
+        }
+    }
+</style>
+
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div>
+            <h1>📊 Dashboard</h1>
+            <p>Bienvenido al sistema de gestión</p>
+        </div>
+        <div class="user-info">
+            <p><strong>Usuario:</strong> {{ username }}</p>
+            <a href="{% url 'logout' %}" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </div>
+
+    <div class="content-grid">
+        <div class="card">
+            <h2>👤 Mi Perfil</h2>
+            <p>
+                <strong>Usuario:</strong> {{ username }}<br>
+                {% if is_crud_user %}
+                    <strong>Permisos:</strong> <span class="badge crud">CRUD</span>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Puedes crear, leer, actualizar y eliminar datos.</p>
+                {% else %}
+                    <strong>Permisos:</strong> <span class="badge ru">RU (Lectura y Actualización)</span>
+                    <p style="margin-top: 10px; font-size: 0.9em;">Solo puedes ver y actualizar datos existentes.</p>
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>📋 Funciones Disponibles</h2>
+            <p>
+                {% if is_crud_user %}
+                    <strong>Con tus permisos puedes:</strong>
+                    <table class="permissions-table">
+                        <tr>
+                            <td>Crear registros</td>
+                            <td class="icon-yes">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Leer datos</td>
+                            <td class="icon-yes">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Actualizar datos</td>
+                            <td class="icon-yes">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Eliminar registros</td>
+                            <td class="icon-yes">✓</td>
+                        </tr>
+                    </table>
+                {% else %}
+                    <strong>Con tus permisos puedes:</strong>
+                    <table class="permissions-table">
+                        <tr>
+                            <td>Crear registros</td>
+                            <td class="icon-no">✗</td>
+                        </tr>
+                        <tr>
+                            <td>Leer datos</td>
+                            <td class="icon-yes">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Actualizar datos</td>
+                            <td class="icon-yes">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Eliminar registros</td>
+                            <td class="icon-no">✗</td>
+                        </tr>
+                    </table>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🔗 Accesos Rápidos</h2>
+        <p>
+            <a href="{% url 'formulariocliente' %}" class="btn-primary">Registrar Cliente</a>
+            <a href="{% url 'registroequipo' %}" class="btn-primary" style="margin-left: 10px;">Registrar Equipo</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
